@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Products</h2>
+<form class="form-inline mb-3" method="get" action="{{ url_for('search') }}">
+    <input class="form-control mr-sm-2" type="search" placeholder="Search for products..." aria-label="Search" name="query">
+    <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+</form>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description }}</p>
+                <p class="card-text"><strong>Price:</strong> ${{ "%.2f"|format(product.unit_price) }}</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No products found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
