@@ -88,11 +88,6 @@ def search():
         return redirect(url_for('login'))
 
     query = request.args.get('query', '')
-    
-    # Simple filter to make it a bit harder
-    if 'union' in query or 'select' in query:
-        flash("Nice try!")
-        return render_template('index.html', products=[])
 
     # Vulnerable part
     from sqlalchemy import text
