@@ -90,7 +90,7 @@ def search():
     query = request.args.get('query', '')
     
     # Simple filter to make it a bit harder
-    if 'union' in query.lower() or 'select' in query.lower():
+    if 'union' in query or 'select' in query:
         flash("Nice try!")
         return render_template('index.html', products=[])
 
