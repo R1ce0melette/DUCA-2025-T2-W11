@@ -96,7 +96,16 @@ def search():
 
     # Vulnerable part
     from sqlalchemy import text
-    products = db.session.execute(text(f"SELECT * FROM products WHERE name LIKE '%{query}%'")).fetchall()
+    result = db.session.execute(text(f"SELECT * FROM products WHERE name LIKE '%{query}%'")).fetchall()
+
+    # Process results into a dictionary to avoid template errors with mismatched columns
+    products = []
+    for row in result:
+        products.append({
+            'name': row[1],  # Corresponds to name/user_name
+            'description': row[3], # Corresponds to description/note
+            'unit_price': row[2] # Corresponds to unit_price/password
+        })
 
     return render_template('index.html', products=products)
 
