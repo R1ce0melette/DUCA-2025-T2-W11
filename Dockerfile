@@ -19,8 +19,11 @@ RUN python database.py
 # Make port 5000 available to the world outside this container
 EXPOSE 5000
 
-# Define environment variable
+# Define environment variables for Flask run
 ENV FLASK_APP=app.py
+ENV FLASK_RUN_HOST=0.0.0.0
+ENV FLASK_RUN_PORT=5000
 
-# Run the app using gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+# Run the app with the built-in Flask dev server (binds to 0.0.0.0:5000)
+# Note: good for development/CTF; for production use a WSGI server like gunicorn
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5000"]
